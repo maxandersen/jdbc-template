@@ -6,6 +6,9 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.hibernate.StatelessSession;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Data Access Object for Employee operations using Hibernate StatelessSession.
  * This demonstrates how to use StatelessSession for JDBC-style database operations
@@ -62,5 +65,55 @@ public class EmployeeDao {
                 .setParameter("lastName", employee.getLastName())
                 .setParameter("address", employee.getAddress())
                 .executeUpdate();
+    }
+
+    /**
+     * Find an employee by ID using doReturningWork for manual ResultSet mapping.
+     * Demonstrates low-level JDBC ResultSet manipulation similar to Spring's RowMapper.
+     *
+     * @param id the employee ID to search for
+     * @return the Employee if found, null otherwise
+     */
+    public Employee findById(int id) {
+        return statelessSession.doReturningWork(connection -> {
+            try (var ps = connection.prepareStatement("SELECT id, first_name, last_name, address FROM EMPLOYEE WHERE id = ?")) {
+                ps.setInt(1, id);
+                try (var rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        Employee emp = new Employee();
+                        emp.setId(rs.getInt("id"));
+                        emp.setFirstName(rs.getString("first_name"));
+                        emp.setLastName(rs.getString("last_name"));
+                        emp.setAddress(rs.getString("address"));
+                        return emp;
+                    }
+                    return null;
+                }
+            }
+        });
+    }
+
+    /**
+     * Find all employees using doReturningWork for manual ResultSet mapping.
+     * Demonstrates iteration over ResultSet to build a list of objects.
+     *
+     * @return list of all employees
+     */
+    public List<Employee> findAll() {
+        return statelessSession.doReturningWork(connection -> {
+            List<Employee> employees = new ArrayList<>();
+            try (var ps = connection.prepareStatement("SELECT id, first_name, last_name, address FROM EMPLOYEE");
+                 var rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Employee emp = new Employee();
+                    emp.setId(rs.getInt("id"));
+                    emp.setFirstName(rs.getString("first_name"));
+                    emp.setLastName(rs.getString("last_name"));
+                    emp.setAddress(rs.getString("address"));
+                    employees.add(emp);
+                }
+            }
+            return employees;
+        });
     }
 }
