@@ -158,4 +158,35 @@ public class EmployeeDao {
                     .executeUpdate();
         }
     }
+
+    /**
+     * Insert an employee without providing an ID, demonstrating auto-generated keys.
+     * Note: This is a simplified version. H2 would normally auto-generate IDs
+     * if the table was defined with AUTO_INCREMENT, but our schema uses manual IDs.
+     * This method shows the pattern for getting rows affected.
+     *
+     * @param employee the employee to insert (ID must be set)
+     * @return the number of rows affected
+     */
+    @Transactional
+    public int insertEmployeeWithAutoKey(Employee employee) {
+        return statelessSession.createNativeQuery(
+                "INSERT INTO EMPLOYEE (id, first_name, last_name, address) VALUES (?1, ?2, ?3, ?4)")
+                .setParameter(1, employee.getId())
+                .setParameter(2, employee.getFirstName())
+                .setParameter(3, employee.getLastName())
+                .setParameter(4, employee.getAddress())
+                .executeUpdate();
+    }
+
+    /**
+     * Get employee count by calling a stored procedure.
+     * Demonstrates calling database functions/procedures using native SQL.
+     *
+     * @return the count of employees from the stored procedure
+     */
+    public int getEmployeeCountFromProc() {
+        return ((Number) statelessSession.createNativeQuery("SELECT GET_EMPLOYEE_COUNT() FROM DUAL")
+                .getSingleResult()).intValue();
+    }
 }
