@@ -26,6 +26,7 @@ public class EmployeeDao {
      *
      * @return the total count of employees
      */
+    @Transactional
     public int countEmployees() {
         return ((Number) statelessSession.createNativeQuery("SELECT COUNT(*) FROM EMPLOYEE")
                 .getSingleResult()).intValue();
@@ -74,6 +75,7 @@ public class EmployeeDao {
      * @param id the employee ID to search for
      * @return the Employee if found, null otherwise
      */
+    @Transactional
     public Employee findById(int id) {
         return statelessSession.doReturningWork(connection -> {
             try (var ps = connection.prepareStatement("SELECT id, first_name, last_name, address FROM EMPLOYEE WHERE id = ?")) {
@@ -99,6 +101,7 @@ public class EmployeeDao {
      *
      * @return list of all employees
      */
+    @Transactional
     public List<Employee> findAll() {
         return statelessSession.doReturningWork(connection -> {
             List<Employee> employees = new ArrayList<>();
@@ -185,6 +188,7 @@ public class EmployeeDao {
      *
      * @return the count of employees from the stored procedure
      */
+    @Transactional
     public int getEmployeeCountFromProc() {
         return ((Number) statelessSession.createNativeQuery("SELECT GET_EMPLOYEE_COUNT() FROM DUAL")
                 .getSingleResult()).intValue();

@@ -1,10 +1,5 @@
--- Employee table matching the Spring JDBC schema
-CREATE TABLE EMPLOYEE (
-    id INT PRIMARY KEY,
-    first_name VARCHAR(100),
-    last_name VARCHAR(100),
-    address VARCHAR(255)
-);
+-- Note: EMPLOYEE table is auto-created by Hibernate based on @Entity annotation
+-- No need to manually CREATE TABLE here
 
 -- Stored procedure for demonstrating procedure calls
 -- H2 uses CREATE ALIAS for stored procedures instead of standard SQL CREATE PROCEDURE
