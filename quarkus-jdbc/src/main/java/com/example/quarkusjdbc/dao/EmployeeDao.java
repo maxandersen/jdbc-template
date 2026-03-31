@@ -116,4 +116,46 @@ public class EmployeeDao {
             return employees;
         });
     }
+
+    /**
+     * Batch insert employees using JDBC PreparedStatement.addBatch().
+     * Demonstrates efficient batch processing using doWork() with raw JDBC batch operations.
+     *
+     * @param employees list of employees to insert
+     */
+    @Transactional
+    public void batchInsertWithPreparedStatement(List<Employee> employees) {
+        statelessSession.doWork(connection -> {
+            try (var ps = connection.prepareStatement(
+                    "INSERT INTO EMPLOYEE (id, first_name, last_name, address) VALUES (?, ?, ?, ?)")) {
+                for (Employee emp : employees) {
+                    ps.setInt(1, emp.getId());
+                    ps.setString(2, emp.getFirstName());
+                    ps.setString(3, emp.getLastName());
+                    ps.setString(4, emp.getAddress());
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+            }
+        });
+    }
+
+    /**
+     * Batch insert employees using named parameters in a loop.
+     * Demonstrates batch-style processing using Hibernate's query API.
+     *
+     * @param employees list of employees to insert
+     */
+    @Transactional
+    public void batchInsertWithNamedParams(List<Employee> employees) {
+        for (Employee emp : employees) {
+            statelessSession.createNativeQuery(
+                    "INSERT INTO EMPLOYEE (id, first_name, last_name, address) VALUES (:id, :firstName, :lastName, :address)")
+                    .setParameter("id", emp.getId())
+                    .setParameter("firstName", emp.getFirstName())
+                    .setParameter("lastName", emp.getLastName())
+                    .setParameter("address", emp.getAddress())
+                    .executeUpdate();
+        }
+    }
 }
