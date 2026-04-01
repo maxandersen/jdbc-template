@@ -1,7 +1,7 @@
-package com.example.springjdbc.dao;
+package com.example.jdbc.dao;
 
-import com.example.springjdbc.mapper.EmployeeRowMapper;
-import com.example.springjdbc.model.Employee;
+import com.example.jdbc.mapper.EmployeeRowMapper;
+import com.example.jdbc.model.Employee;
 import org.springframework.jdbc.core.BatchPreparedStatementSetter;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;

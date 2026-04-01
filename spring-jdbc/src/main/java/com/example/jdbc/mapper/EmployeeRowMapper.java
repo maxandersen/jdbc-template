@@ -1,6 +1,6 @@
-package com.example.springjdbc.mapper;
+package com.example.jdbc.mapper;
 
-import com.example.springjdbc.model.Employee;
+import com.example.jdbc.model.Employee;
 import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;

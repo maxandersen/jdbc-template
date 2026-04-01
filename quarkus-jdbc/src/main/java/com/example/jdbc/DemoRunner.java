@@ -1,7 +1,7 @@
-package com.example.quarkusjdbc;
+package com.example.jdbc;
 
-import com.example.quarkusjdbc.dao.EmployeeDao;
-import com.example.quarkusjdbc.model.Employee;
+import com.example.jdbc.dao.EmployeeDao;
+import com.example.jdbc.model.Employee;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;

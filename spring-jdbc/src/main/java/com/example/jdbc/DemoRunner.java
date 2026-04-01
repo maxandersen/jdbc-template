@@ -1,7 +1,7 @@
-package com.example.springjdbc;
+package com.example.jdbc;
 
-import com.example.springjdbc.dao.EmployeeDao;
-import com.example.springjdbc.model.Employee;
+import com.example.jdbc.dao.EmployeeDao;
+import com.example.jdbc.model.Employee;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 

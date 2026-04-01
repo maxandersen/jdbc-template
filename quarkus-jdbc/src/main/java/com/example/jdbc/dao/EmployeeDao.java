@@ -1,6 +1,6 @@
-package com.example.quarkusjdbc.dao;
+package com.example.jdbc.dao;
 
-import com.example.quarkusjdbc.model.Employee;
+import com.example.jdbc.model.Employee;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

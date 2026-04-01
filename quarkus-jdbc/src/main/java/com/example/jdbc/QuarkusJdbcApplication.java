@@ -1,4 +1,4 @@
-package com.example.quarkusjdbc;
+package com.example.jdbc;
 
 import io.quarkus.runtime.Quarkus;
 
